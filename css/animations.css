@@ -1,0 +1,76 @@
+/* ==========================================================================
+   ÉLORA Odontologia — movimento
+   Discreto: entrada suave de blocos-chave, pulso leve no WhatsApp e
+   transições de modal. Tudo é desativado em prefers-reduced-motion.
+   ========================================================================== */
+
+/* Entrada com Intersection Observer (só ativa quando o JS roda) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Hero: entrada única ao carregar */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-copy > * { animation: hero-in 1s var(--ease) both; }
+.hero-copy > :nth-child(2) { animation-delay: .12s; }
+.hero-copy > :nth-child(3) { animation-delay: .22s; }
+.hero-copy > :nth-child(4) { animation-delay: .32s; }
+
+/* Arcos dourados: traço desenhado uma vez */
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hero-arcs path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .hero-arcs path { animation: draw 2.4s var(--ease) .2s both; }
+
+/* WhatsApp: anel de pulso discreto */
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 6px 20px rgba(16, 46, 40, .28), 0 0 0 0 rgba(37, 211, 102, .45); }
+  70%  { box-shadow: 0 6px 20px rgba(16, 46, 40, .28), 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 6px 20px rgba(16, 46, 40, .28), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.wa-float { animation: wa-pulse 3.6s ease-out 2s 3; }
+.wa-float:hover { animation: none; }
+
+/* Modais: resposta à ação de abrir */
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.dialog[open] { animation: dialog-in .35s var(--ease); }
+.dialog[open]::backdrop { animation: backdrop-in .35s var(--ease); }
+
+/* Feedback de campo inválido */
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+}
+.field [aria-invalid="true"].just-failed { animation: nudge .35s var(--ease); }
+
+@media (max-width: 600px) {
+  @keyframes dialog-in-mobile {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .dialog[open] { animation-name: dialog-in-mobile; }
+}
+
+/* Respeito a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}

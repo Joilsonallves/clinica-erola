@@ -1,0 +1,144 @@
+/* ==========================================================================
+   ÉLORA Odontologia — ajustes responsivos
+   Pontos de referência: 1440 e 1366 (desktop), 768 (tablet), 390 e 360 (celular).
+   ========================================================================== */
+
+/* ---------- Notebook / desktop compacto ---------- */
+@media (max-width: 1180px) {
+  .header-cta { display: none; }
+  .nav-cta { display: none; }
+  .primary-nav { margin-inline: auto 0; }
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+  .footer-grid > :last-child { grid-column: 1 / -1; }
+  .footer-contact { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 48px; }
+  .footer-contact li + li { margin-top: 0; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .specialty-grid { grid-template-columns: repeat(2, 1fr); }
+  .specialty-card:nth-child(even) { margin-top: 0; }
+  .specialty-card:nth-child(n + 3) { margin-top: 24px; }
+  .specialty-card:nth-child(2n) { margin-top: 48px; }
+  .specialty-card:nth-child(4) { margin-top: 72px; }
+  .specialty-photo { aspect-ratio: 4 / 5; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .about-copy { max-width: none; padding: clamp(40px, 7vw, 72px) var(--gutter); }
+
+  .pillars-list li { flex-direction: column; align-items: flex-start; gap: 14px; }
+
+  .section-head { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+
+  .quotes { grid-template-columns: 1fr; grid-template-areas: "lead" "q1" "q2"; }
+  .quote--lead { padding-block: 28px; }
+
+  .cta-inner { flex-direction: column; align-items: flex-start; }
+  .location-grid { grid-template-columns: 1fr; }
+  .location-map { min-height: 320px; }
+}
+
+/* ---------- Menu móvel ---------- */
+@media (max-width: 900px) {
+  :root { --header-h: 72px; }
+  .brand-name { font-size: 1.75rem; }
+  .brand-mark { width: 40px; }
+
+  .nav-toggle { display: inline-flex; }
+  .primary-nav {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 99;
+    margin: 0; padding: 32px var(--gutter) 48px;
+    background: var(--green); color: var(--ivory);
+    overflow-y: auto;
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .primary-nav.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .primary-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .primary-nav li { border-bottom: 1px solid rgba(246, 242, 234, .16); }
+  .primary-nav a { padding: 20px 0; font-family: var(--serif); font-size: 1.75rem; font-weight: 400; letter-spacing: 0; }
+  .primary-nav a::after { display: none; }
+  .primary-nav .nav-cta { display: block; margin-top: 28px; border: 0; }
+  .nav-cta .btn { width: 100%; }
+
+  /* com o menu aberto o cabeçalho permanece verde para manter contraste */
+  .site-header.menu-open { background: var(--green); color: var(--ivory); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header.menu-open .brand-sub { color: var(--gold); }
+
+  /* hero em coluna: foto no topo, texto sobre o verde */
+  .hero { align-items: flex-end; min-height: 0; padding-top: 0; }
+  .hero-photo.photo { position: relative; inset: auto; width: 100%; height: clamp(300px, 56vw, 460px); order: -1; }
+  .hero { flex-direction: column; align-items: stretch; }
+  .hero::before {
+    inset: 0 0 auto 0; height: clamp(300px, 56vw, 460px);
+    background: linear-gradient(180deg, rgba(16, 46, 40, .6) 0%, rgba(16, 46, 40, 0) 38%, rgba(23, 61, 53, 0) 62%, var(--green) 100%);
+  }
+  .hero-arcs { width: 100%; height: clamp(300px, 56vw, 460px); opacity: .55; }
+  .hero-inner { padding-block: 8px clamp(48px, 9vw, 72px); margin-top: -40px; position: relative; }
+  .hero-photo img { object-position: 50% 30%; }
+}
+
+/* ---------- Tablet pequeno ---------- */
+@media (max-width: 768px) {
+  .pillars-list { grid-template-columns: 1fr; }
+  .pillars-list li { flex-direction: row; align-items: center; padding-inline: 0; padding-block: 24px; }
+  .pillars-list li + li { border-left: 0; border-top: 1px solid rgba(23, 61, 53, .2); }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none; grid-auto-rows: clamp(170px, 38vw, 260px);
+    grid-template-areas: "a a" "b c" "d e";
+  }
+  .gallery-a { grid-row: span 1; }
+
+  .team-grid { grid-template-columns: 1fr; gap: 48px; }
+  .team-card { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; column-gap: 24px; align-items: start; }
+  .team-photo { grid-row: span 5; margin-bottom: 0; aspect-ratio: 3 / 4; }
+  .team-card > :not(.team-photo) { grid-column: 2; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand, .footer-grid > :last-child { grid-column: 1 / -1; }
+  .footer-contact { grid-template-columns: 1fr; gap: 14px; }
+  .footer-bottom { flex-direction: column; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .section { padding-block: 64px; }
+  .field-row { grid-template-columns: 1fr; }
+  .summary > div { grid-template-columns: 1fr; gap: 2px; }
+
+  .specialty-grid { grid-template-columns: 1fr; gap: 40px; }
+  .specialty-card, .specialty-card:nth-child(n) { margin-top: 0; }
+  .specialty-photo { aspect-ratio: 4 / 3; }
+
+  .hero-actions, .cta-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero-actions .btn, .cta-actions .btn { width: 100%; }
+
+  .team-card { grid-template-columns: 1fr; }
+  .team-photo { grid-row: auto; aspect-ratio: 4 / 3; margin-bottom: 22px; }
+  .team-card > :not(.team-photo) { grid-column: 1; }
+
+  .dialog { width: 100%; max-height: 100svh; height: 100svh; border-radius: 0; }
+  .dialog--narrow { height: auto; max-height: 100svh; margin-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+  .dialog-panel { padding: 28px 20px 32px; }
+
+  .wa-tooltip { display: none; }
+  .wa-float { width: 62px; height: 62px; }
+}
+
+/* ---------- Telas pequenas (360px) ---------- */
+@media (max-width: 380px) {
+  .brand-name { font-size: 1.5rem; }
+  .brand-mark { width: 34px; }
+  .brand-sub { letter-spacing: .32em; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d" "e"; grid-auto-rows: 200px; }
+  .btn { padding-inline: 1.3rem; white-space: normal; text-align: center; }
+}
+
+/* Dispositivos com mouse: dica do WhatsApp só no desktop */
+@media (hover: none) {
+  .wa-tooltip { display: none; }
+}
