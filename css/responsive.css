@@ -101,6 +101,7 @@
   .footer-brand, .footer-grid > :last-child { grid-column: 1 / -1; }
   .footer-contact { grid-template-columns: 1fr; gap: 14px; }
   .footer-bottom { flex-direction: column; }
+  .dev-credit { justify-content: flex-start; padding-bottom: 96px; }
 }
 
 /* ---------- Celular ---------- */

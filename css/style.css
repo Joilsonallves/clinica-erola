@@ -443,6 +443,14 @@ em { font-style: italic; color: var(--gold-display); }
 .footer-bottom a:hover { color: var(--gold); }
 .footer-slogan { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--gold); }
 
+/* Crédito da agência desenvolvedora */
+.dev-credit {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 16px;
+  padding-block: 0 28px; font-size: .8125rem; color: rgba(246, 242, 234, .72);
+}
+.dev-credit img { width: 150px; height: auto; }
+.dev-credit a { display: inline-block; border-radius: 2px; }
+
 /* ---------- WhatsApp flutuante ---------- */
 .wa-float {
   position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 90;

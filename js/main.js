@@ -90,6 +90,18 @@
       mapBox.appendChild(frame);
     }
 
+    var dev = $("[data-dev]");
+    if (dev && CFG.developer && CFG.developer.url) {
+      var logo = dev.firstElementChild;
+      var link = document.createElement("a");
+      link.href = CFG.developer.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", "Site desenvolvido por " + (CFG.developer.name || "Projetar"));
+      dev.appendChild(link);
+      if (logo) link.appendChild(logo);
+    }
+
     var year = $("[data-year]");
     if (year) year.textContent = new Date().getFullYear();
   }

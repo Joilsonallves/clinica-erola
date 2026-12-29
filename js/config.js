@@ -38,6 +38,9 @@ window.ELORA_CONFIG = Object.freeze({
      endereço real validado. Enquanto estiver vazio, o mapa não é exibido. */
   mapsEmbedUrl: "",
 
+  /* Agência desenvolvedora (crédito no rodapé). Preencha url para o logo virar link. */
+  developer: { name: "Projetar", url: "", logo: "assets/logo/projetar.svg" },
+
   /* Redes sociais. Substitua pelos perfis reais da clínica. */
   social: {
     instagram: "https://www.instagram.com/",
